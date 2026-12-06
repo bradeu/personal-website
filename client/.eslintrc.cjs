@@ -16,5 +16,22 @@ module.exports = {
       'warn',
       { allowConstantExport: true },
     ],
+    // no PropTypes in this project
+    'react/prop-types': 'off',
+    // apostrophes in JSX text render fine
+    'react/no-unescaped-entities': 'off',
+    // classic `import React` lines are harmless with the JSX runtime
+    'no-unused-vars': ['error', { varsIgnorePattern: '^React$' }],
   },
+  overrides: [
+    {
+      // react-three-fiber scenes use three.js props (args, rotation, ...)
+      files: ['src/components/fx/*Canvas.jsx'],
+      rules: { 'react/no-unknown-property': 'off' },
+    },
+    {
+      files: ['tailwind.config.js', 'postcss.config.js'],
+      env: { node: true },
+    },
+  ],
 }

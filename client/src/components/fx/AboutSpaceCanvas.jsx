@@ -29,9 +29,10 @@ const PALETTES = {
     day: { base: "#1A1226", aqua: "#6A34C9", magenta: "#9B00C8" },
 };
 
+const N = LOW_POWER ? 1200 : 2400;
+
 /* one long tube of stars the camera flies through */
 function Stars({ mode }) {
-    const N = LOW_POWER ? 1200 : 2400;
     const { positions, colors } = useMemo(() => {
         const pos = new Float32Array(N * 3);
         const col = new Float32Array(N * 3);

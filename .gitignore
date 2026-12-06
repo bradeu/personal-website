@@ -131,3 +131,5 @@ dist
 
 build/
 static/
+# macOS
+.DS_Store

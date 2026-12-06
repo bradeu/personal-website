@@ -218,30 +218,6 @@ a, button, [role='button'], input, textarea, label, select {
   .grain { animation: none; }
 }
 
-/* ===== ABOUT PAGE (legacy — unused) ===== */
-.resume-btn-primary {
-  background: linear-gradient(135deg, #7318a2 0%, #9333ea 100%);
-  color: #fff;
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 0.875rem 2rem;
-  border-radius: 12px;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 4px 15px rgba(115, 24, 162, 0.3);
-}
-.resume-btn-secondary {
-  background: transparent;
-  border: 2px solid rgba(var(--accent-rgb), 0.5);
-  color: var(--color-accent);
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 0.875rem 2rem;
-  border-radius: 12px;
-  transition: all 0.3s ease;
-}
-
-/* ===== CONTACT PAGE (legacy — unused) ===== */
-
 /* ===== FOOTER ===== */
 .footer-container {
   background: transparent;
