@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { LOW_POWER } from './fx/lowPower';
 
 export default function NeonBlobs() {
   const containerRef = useRef(null);
@@ -6,7 +7,7 @@ export default function NeonBlobs() {
   useEffect(() => {
     if (!containerRef.current) return;
 
-    const N = 6; // number of blobs
+    const N = LOW_POWER ? 3 : 6; // number of blobs
     const root = containerRef.current;
 
     // Purple color palette in HSL format
@@ -196,6 +197,15 @@ export default function NeonBlobs() {
       });
 
       animationFrameId = requestAnimationFrame(animate);
+    }
+
+    // phones: paint blobs once and stop — a perpetual loop of big blurred
+    // layers is the main source of scroll jank there
+    if (LOW_POWER) {
+      blobs.forEach((b) => {
+        b.shell.style.transform = `translate(${b.baseX}vw, ${b.baseY}vh) translate(-50%, -50%)`;
+      });
+      return;
     }
 
     // Start animation loop

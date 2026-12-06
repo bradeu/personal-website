@@ -218,30 +218,6 @@ a, button, [role='button'], input, textarea, label, select {
   .grain { animation: none; }
 }
 
-/* ===== ABOUT PAGE (legacy — unused) ===== */
-.resume-btn-primary {
-  background: linear-gradient(135deg, #7318a2 0%, #9333ea 100%);
-  color: #fff;
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 0.875rem 2rem;
-  border-radius: 12px;
-  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  box-shadow: 0 4px 15px rgba(115, 24, 162, 0.3);
-}
-.resume-btn-secondary {
-  background: transparent;
-  border: 2px solid rgba(var(--accent-rgb), 0.5);
-  color: var(--color-accent);
-  font-weight: 600;
-  font-size: 1rem;
-  padding: 0.875rem 2rem;
-  border-radius: 12px;
-  transition: all 0.3s ease;
-}
-
-/* ===== CONTACT PAGE (legacy — unused) ===== */
-
 /* ===== FOOTER ===== */
 .footer-container {
   background: transparent;
@@ -1372,7 +1348,6 @@ html {
 .contact-send-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.08);
   border-color: rgba(var(--accent-rgb), 0.65);
-  transform: translateY(-1px);
 }
 
 .contact-send-btn:disabled {
@@ -1405,11 +1380,13 @@ html {
 /* ===== FX: CHARACTER MASKED REVEAL (hero name) ===== */
 .char-mask {
   display: inline-block;
-  overflow: hidden;
+  /* clip only the bottom edge (chars rise from below); overflow:hidden
+     also shaved the slanted sides of italic glyphs */
+  clip-path: inset(-0.5em -0.5em 0 -0.5em);
   vertical-align: bottom;
   /* extra bottom padding so descenders (g, y) aren't clipped by the mask */
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
 }
 
 .char {
@@ -1912,4 +1889,16 @@ html[data-intro="1"] .site-nav > * {
 @media (max-width: 640px) {
   .terminal { font-size: 0.7rem; }
   .terminal-scroll { max-height: 140px; }
+}
+
+/* ===== PHONES: drop full-screen GPU effects ===== */
+@media (pointer: coarse), (max-width: 768px) {
+  .grain { display: none; }
+  .blob { mix-blend-mode: normal; filter: blur(40px); }
+  .nav-monogram,
+  .nav-links {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(var(--bg-rgb), 0.9);
+  }
 }

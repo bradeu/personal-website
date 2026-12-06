@@ -1,6 +1,7 @@
 import React, { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
+import { LOW_POWER } from "./lowPower";
 
 const ramp = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 
@@ -28,9 +29,10 @@ const PALETTES = {
     day: { base: "#1A1226", aqua: "#6A34C9", magenta: "#9B00C8" },
 };
 
+const N = LOW_POWER ? 1200 : 2400;
+
 /* one long tube of stars the camera flies through */
 function Stars({ mode }) {
-    const N = 2400;
     const { positions, colors } = useMemo(() => {
         const pos = new Float32Array(N * 3);
         const col = new Float32Array(N * 3);
@@ -180,8 +182,11 @@ export default function AboutSpaceCanvas({ progress, approach }) {
         <Canvas
             className="about-space-canvas"
             frameloop="demand"
-            dpr={[1, 1.75]}
-            gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+            dpr={LOW_POWER ? 1 : [1, 1.75]}
+            gl={{ antialias: !LOW_POWER, alpha: true, powerPreference: "low-power" }}
+            /* this layer is position:fixed over the whole viewport — R3F's
+               inline pointer-events:auto made it eat every click on the page */
+            style={{ pointerEvents: "none" }}
             camera={{ position: [0, 0, 9], fov: 40 }}
         >
             <Rig progress={progress} approach={approach} />

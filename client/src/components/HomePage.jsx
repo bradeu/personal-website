@@ -75,7 +75,7 @@ export default function HomePage() {
                     >
                         <ScrambleText
                             className="home-location-label"
-                            text="Vancouver, BC · University of British Columbia"
+                            text="Toronto, ON · University of British Columbia"
                         />
                     </motion.span>
 
