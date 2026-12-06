@@ -17,7 +17,7 @@ const jobs = [
         role: "Machine Learning Engineer Intern",
         dates: "Jun 2024 – Aug 2024",
         loc: "Jakarta, Indonesia",
-        desc: "Built a Bi-LSTM + Word2Vec retraining pipeline on AWS EC2 with TensorFlow and ClearML. Semi-supervised labeling with DBSCAN and topic modeling.",
+        desc: "Built an NLP pipeline on AWS with TensorFlow and ClearML, plus semi-supervised auto-labeling of chat data.",
     },
     {
         chip: "UBC '25",
@@ -25,7 +25,7 @@ const jobs = [
         role: "AI Engineer Co-op",
         dates: "May 2025 – Aug 2025",
         loc: "Vancouver, Canada",
-        desc: "Built a modular RAG pipeline with FastAPI. Async PDF ingestion through Redis queues and Celery workers, with a Redis session cache and PostgreSQL long-term memory.",
+        desc: "Built a multilingual RAG pipeline with FastAPI, Pinecone, and LangChain, with async PDF ingestion via Redis and Celery.",
     },
     {
         chip: "UBC RA",
@@ -33,15 +33,15 @@ const jobs = [
         role: "Research Assistant",
         dates: "Sep 2025 – Dec 2026",
         loc: "Vancouver, Canada",
-        desc: "Building an agentic survey platform with FastAPI and MCP servers - namespaced tool routing, per-respondent identity caching, and Pydantic-validated dynamic prompts.",
+        desc: "Built an agentic survey platform with FastAPI and MCP, deployed across Canada and the US.",
     },
     {
         chip: "RBC '26",
         org: "Royal Bank of Canada",
-        role: "Developer, AI Innovation-X (GRM)",
-        dates: "Sep 2026 – Dec 2026",
+        role: "AI Developer Co-op",
+        dates: "Sep 2026 – Apr 2027",
         loc: "Toronto, Canada",
-        desc: "Joining RBC's AI Innovation-X team in Group Risk Management to build GenAI, RAG, and agentic systems for enterprise risk workflows.",
+        desc: "Built an agentic gap assessment system with LangChain that checks model whitepapers against a standard template.",
     },
 ];
 

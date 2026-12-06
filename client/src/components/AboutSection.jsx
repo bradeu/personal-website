@@ -5,13 +5,13 @@ import ScrubWords from "./fx/ScrubWords";
 const AboutSpaceCanvas = lazy(() => import("./fx/AboutSpaceCanvas"));
 
 const skillRows = [
-  { label: "Languages",  skills: ["Python", "Go", "JavaScript", "TypeScript", "Java", "C#", "C++", "C", "SQL", "R", "Racket"] },
-  { label: "Frameworks", skills: ["FastAPI", "Gin", "Fiber", "Django", "TensorFlow", "LangChain", "Node.js", "Express", "React", "Tailwind"] },
-  { label: "Tools",      skills: ["RabbitMQ", "Redis", "Kafka", "ClearML", "Git", "Docker", "AWS", "Atlassian"] },
-  { label: "Data",       skills: ["PostgreSQL", "MongoDB", "Pinecone", "ChromaDB", "Qdrant"] },
+  { label: "Languages",  skills: ["Python", "Go", "TypeScript", "JavaScript", "Java", "C++", "C", "SQL"] },
+  { label: "Frameworks", skills: ["FastAPI", "Django", "Fiber", "LangChain", "Streamlit", "TensorFlow", "scikit-learn", "React", "Next.js"] },
+  { label: "Infra",      skills: ["Redis", "Celery", "RabbitMQ", "Kafka", "Docker", "AWS", "k6"] },
+  { label: "Data",       skills: ["PostgreSQL", "MongoDB", "Pinecone", "Qdrant"] },
 ];
 
-const ABOUT_TEXT = `Computer Science student at UBC, building full-stack, AI-powered systems — RAG pipelines, agentic platforms, backend infrastructure. Born and raised in Indonesia, now based in Vancouver.`;
+const ABOUT_TEXT = `Computer Science student at UBC, building AI-powered systems like RAG pipelines, agentic platforms, and LLM infrastructure. Born and raised in Indonesia, now based in Toronto.`;
 
 function SkillsPanel() {
   return (

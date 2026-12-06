@@ -54,7 +54,7 @@ export default function ContactSection() {
             </motion.p>
 
             <motion.div className="contact-bottom-strip" {...vis(0.3)}>
-              <span className="contact-location-chip">Vancouver, BC</span>
+              <span className="contact-location-chip">Toronto, ON</span>
               <div className="contact-social-row">
                 <MagneticItem strength={0.5}>
                 <a href="https://github.com/bradeu" target="_blank" rel="noopener noreferrer" className="contact-social-link" aria-label="GitHub">
@@ -118,7 +118,6 @@ export default function ContactSection() {
               <p className="contact-status contact-status--err">Something went wrong. Try again.</p>
             )}
 
-            <MagneticItem strength={0.25}>
             <button type="submit" className="contact-send-btn" disabled={status === "sending" || status === "success"}>
               <span>{status === "sending" ? "Sending…" : status === "success" ? "Sent" : "Send message"}</span>
               {status !== "sending" && status !== "success" && (
@@ -132,7 +131,6 @@ export default function ContactSection() {
                 </svg>
               )}
             </button>
-            </MagneticItem>
           </motion.form>
 
         </div>

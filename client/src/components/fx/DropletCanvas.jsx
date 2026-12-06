@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { LOW_POWER } from "./lowPower";
 
 /* 0→1 ramp of p across [a, b] */
 const ramp = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
@@ -64,7 +65,7 @@ function Scene({ progress, accent, bg }) {
         const unsub = progress.on("change", () => invalidate());
         const tick = setInterval(() => {
             if (progress.get() < 0.6 && !document.hidden) invalidate();
-        }, 50);
+        }, LOW_POWER ? 100 : 50);
         return () => {
             unsub();
             clearInterval(tick);
@@ -192,11 +193,16 @@ export default function DropletCanvas({ progress }) {
         <Canvas
             className="droplet-canvas"
             frameloop="demand"
-            dpr={[1, 1.75]}
-            gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
+            dpr={LOW_POWER ? 1 : [1, 1.75]}
+            gl={{ antialias: !LOW_POWER, alpha: true, powerPreference: "low-power" }}
+            /* R3F sets pointer-events:auto inline on its wrapper, which
+               would swallow clicks meant for content above it */
+            style={{ pointerEvents: "none" }}
             camera={{ position: [0, 0.4, 8], fov: 32 }}
             onCreated={({ gl, scene }) => {
                 gl.toneMapping = THREE.ACESFilmicToneMapping;
+                // glass transmission re-renders the scene into a target; halve it on phones
+                if (LOW_POWER) gl.transmissionResolutionScale = 0.5;
                 /* studio environment map — transmission and clearcoat need
                    something to refract/reflect or the glass reads as plastic */
                 const pmrem = new THREE.PMREMGenerator(gl);
